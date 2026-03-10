@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "CopilotRetail",
+    "websiteUrl": "https://copilotretail.example.com",
+    "privacyUrl": "https://copilotretail.example.com/privacy",
+    "termsOfUseUrl": "https://copilotretail.example.com/terms"
+  },
+  "name": {
+    "short": "CopilotRetail",
+    "full": "CopilotRetail Orchestrator"
+  },
+  "description": {
+    "short": "AI-powered retail assistant orchestrator",
+    "full": "Multi-agent orchestrator for CopilotRetail. Routes user queries to specialist agents covering merchandising, store ops, supply chain, workforce, customer engagement, and pricing analytics."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#4F52B2",
+  "bots": [
+    {
+      "botId": "${{BOT_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            { "title": "retail-help", "description": "Show available commands and agent capabilities" },
+            { "title": "switch-domain", "description": "Switch to a specific retail domain agent" },
+            { "title": "escalate", "description": "Escalate the current conversation to a manager" },
+            { "title": "summarize-session", "description": "Summarize the current conversation session" },
+            { "title": "retail-kpi", "description": "View key retail performance indicators" }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": ["${{BOT_DOMAIN}}"]
+}

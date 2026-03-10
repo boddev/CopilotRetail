@@ -1,0 +1,21 @@
+{
+  "name": "plugin-core-retail",
+  "version": "0.1.0",
+  "description": "Core orchestration plugin for CopilotRetail. Provides intent classification, domain routing, session management, and shared retail knowledge used by all specialist agents.",
+  "commands": [
+    "retail-help",
+    "switch-domain",
+    "escalate",
+    "summarize-session",
+    "retail-kpi"
+  ],
+  "skills": [
+    "intent-classification",
+    "domain-routing",
+    "response-synthesis",
+    "retail-calendar",
+    "kpi-definitions",
+    "role-adaptation",
+    "permission-checks"
+  ]
+}

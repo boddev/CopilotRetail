@@ -1,0 +1,347 @@
+# ---------------------------------------------------------------------------
+# CopilotRetail — Azure DevOps CI/CD Pipeline
+# Stages: Build, Test, Deploy-Dev, Deploy-Staging, Deploy-Prod
+# ---------------------------------------------------------------------------
+
+trigger:
+  branches:
+    include:
+      - main
+      - release/*
+  paths:
+    exclude:
+      - docs/**
+      - '*.md'
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '20.x'
+  azureSubscription: 'CopilotRetail-ServiceConnection'
+  containerRegistry: 'copilotretailacr'
+  containerRegistryLoginServer: '$(containerRegistry).azurecr.io'
+  resourceGroupPrefix: 'rg-copilot-retail'
+
+# ---------------------------------------------------------------------------
+# Stage 1: Build
+# ---------------------------------------------------------------------------
+stages:
+  - stage: Build
+    displayName: 'Build & Lint'
+    jobs:
+      - job: BuildJob
+        displayName: 'Build all packages'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node.js $(nodeVersion)'
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npm run build
+            displayName: 'Build all workspaces (turbo)'
+
+          - script: npm run lint
+            displayName: 'Lint all workspaces'
+
+          # Build MCP server container images
+          - task: Docker@2
+            displayName: 'Build MCP server images'
+            inputs:
+              containerRegistry: $(containerRegistry)
+              command: 'build'
+            strategy:
+              matrix:
+                mcp-erp-pos:
+                  mcpServer: 'mcp-erp-pos'
+                mcp-product-catalog:
+                  mcpServer: 'mcp-product-catalog'
+                mcp-crm-loyalty:
+                  mcpServer: 'mcp-crm-loyalty'
+                mcp-wms-oms:
+                  mcpServer: 'mcp-wms-oms'
+                mcp-market-intel:
+                  mcpServer: 'mcp-market-intel'
+                mcp-workforce:
+                  mcpServer: 'mcp-workforce'
+                mcp-m365-graph:
+                  mcpServer: 'mcp-m365-graph'
+                mcp-commerce:
+                  mcpServer: 'mcp-commerce'
+                mcp-external-data:
+                  mcpServer: 'mcp-external-data'
+
+          - publish: $(System.DefaultWorkingDirectory)
+            artifact: 'build-output'
+            displayName: 'Publish build artifact'
+
+  # ---------------------------------------------------------------------------
+  # Stage 2: Test
+  # ---------------------------------------------------------------------------
+  - stage: Test
+    displayName: 'Test'
+    dependsOn: Build
+    jobs:
+      - job: UnitTests
+        displayName: 'Unit tests'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npm run test
+            displayName: 'Run unit tests (turbo)'
+
+      - job: IntegrationTests
+        displayName: 'Integration tests'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npx vitest run --project integration
+            displayName: 'Run integration tests'
+            workingDirectory: tests
+
+      - job: E2ETests
+        displayName: 'E2E tests'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npx vitest run --project e2e
+            displayName: 'Run E2E tests'
+            workingDirectory: tests
+
+  # ---------------------------------------------------------------------------
+  # Stage 3: Deploy to Dev
+  # ---------------------------------------------------------------------------
+  - stage: DeployDev
+    displayName: 'Deploy — Dev'
+    dependsOn: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      environment: 'dev'
+      resourceGroup: '$(resourceGroupPrefix)-dev'
+    jobs:
+      - deployment: DeployInfra
+        displayName: 'Deploy infrastructure (Dev)'
+        environment: 'copilot-retail-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Deploy Bicep (Dev)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az deployment group create \
+                        --resource-group $(resourceGroup) \
+                        --template-file infra/bicep/main.bicep \
+                        --parameters environment=$(environment) \
+                                     containerRegistryLoginServer=$(containerRegistryLoginServer)
+
+      - deployment: DeployAgents
+        displayName: 'Deploy agents (Dev)'
+        dependsOn: DeployInfra
+        environment: 'copilot-retail-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: 'build-output'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy orchestrator'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-orchestrator-$(environment)'
+                    package: '$(Pipeline.Workspace)/build-output/agents/orchestrator'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy customer-engagement agent'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-customer-engagement-$(environment)'
+                    package: '$(Pipeline.Workspace)/build-output/agents/customer-engagement-agent'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy pricing-analytics agent'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-pricing-analytics-$(environment)'
+                    package: '$(Pipeline.Workspace)/build-output/agents/pricing-analytics-agent'
+
+      - deployment: DeployMCPServers
+        displayName: 'Deploy MCP servers (Dev)'
+        dependsOn: DeployInfra
+        environment: 'copilot-retail-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Push & deploy MCP container images'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      MCP_SERVERS=(
+                        mcp-erp-pos mcp-product-catalog mcp-crm-loyalty
+                        mcp-wms-oms mcp-market-intel mcp-workforce
+                        mcp-m365-graph mcp-commerce mcp-external-data
+                      )
+                      for server in "${MCP_SERVERS[@]}"; do
+                        az acr build \
+                          --registry $(containerRegistry) \
+                          --image "${server}:$(Build.BuildId)" \
+                          --file "mcp-servers/${server}/Dockerfile" \
+                          "mcp-servers/${server}"
+                      done
+
+  # ---------------------------------------------------------------------------
+  # Stage 4: Deploy to Staging
+  # ---------------------------------------------------------------------------
+  - stage: DeployStaging
+    displayName: 'Deploy — Staging'
+    dependsOn: DeployDev
+    condition: succeeded()
+    variables:
+      environment: 'staging'
+      resourceGroup: '$(resourceGroupPrefix)-staging'
+    jobs:
+      - deployment: DeployStagingInfra
+        displayName: 'Deploy infrastructure (Staging)'
+        environment: 'copilot-retail-staging'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Deploy Bicep (Staging)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az deployment group create \
+                        --resource-group $(resourceGroup) \
+                        --template-file infra/bicep/main.bicep \
+                        --parameters environment=$(environment) \
+                                     containerRegistryLoginServer=$(containerRegistryLoginServer)
+
+      - deployment: DeployStagingAgents
+        displayName: 'Deploy agents to staging slots'
+        dependsOn: DeployStagingInfra
+        environment: 'copilot-retail-staging'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: 'build-output'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy orchestrator (staging slot)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-orchestrator-$(environment)'
+                    deployToSlotOrASE: true
+                    slotName: 'staging'
+                    package: '$(Pipeline.Workspace)/build-output/agents/orchestrator'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy customer-engagement (staging slot)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-customer-engagement-$(environment)'
+                    deployToSlotOrASE: true
+                    slotName: 'staging'
+                    package: '$(Pipeline.Workspace)/build-output/agents/customer-engagement-agent'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy pricing-analytics (staging slot)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appName: 'copilot-retail-pricing-analytics-$(environment)'
+                    deployToSlotOrASE: true
+                    slotName: 'staging'
+                    package: '$(Pipeline.Workspace)/build-output/agents/pricing-analytics-agent'
+
+  # ---------------------------------------------------------------------------
+  # Stage 5: Deploy to Production
+  # ---------------------------------------------------------------------------
+  - stage: DeployProd
+    displayName: 'Deploy — Production'
+    dependsOn: DeployStaging
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/'))
+    variables:
+      environment: 'prod'
+      resourceGroup: '$(resourceGroupPrefix)-prod'
+    jobs:
+      - deployment: DeployProdInfra
+        displayName: 'Deploy infrastructure (Prod)'
+        environment: 'copilot-retail-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Deploy Bicep (Prod)'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az deployment group create \
+                        --resource-group $(resourceGroup) \
+                        --template-file infra/bicep/main.bicep \
+                        --parameters environment=$(environment) \
+                                     containerRegistryLoginServer=$(containerRegistryLoginServer)
+
+      - deployment: SwapSlots
+        displayName: 'Swap staging -> production'
+        dependsOn: DeployProdInfra
+        environment: 'copilot-retail-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Swap slots for all agents'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      AGENTS=(orchestrator customer-engagement pricing-analytics)
+                      for agent in "${AGENTS[@]}"; do
+                        az webapp deployment slot swap \
+                          --resource-group $(resourceGroup) \
+                          --name "copilot-retail-${agent}-$(environment)" \
+                          --slot staging \
+                          --target-slot production
+                      done

@@ -1,0 +1,7 @@
+{
+  "servers": [
+    { "name": "mcp-erp-pos", "url": "http://localhost:3001" },
+    { "name": "mcp-market-intel", "url": "http://localhost:3005" },
+    { "name": "mcp-commerce", "url": "http://localhost:3008" }
+  ]
+}

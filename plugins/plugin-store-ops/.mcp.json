@@ -1,0 +1,7 @@
+{
+  "servers": [
+    { "name": "mcp-erp-pos", "url": "http://localhost:3001" },
+    { "name": "mcp-m365-graph", "url": "http://localhost:3007" },
+    { "name": "mcp-workforce", "url": "http://localhost:3006" }
+  ]
+}

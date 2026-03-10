@@ -1,0 +1,25 @@
+{
+  "name": "plugin-customer",
+  "version": "0.1.0",
+  "description": "Customer engagement and service plugin. Handles customer lookups, product recommendations, loyalty management, ticket creation, journey mapping, personalization, and segment analysis.",
+  "commands": [
+    "customer-lookup",
+    "recommend",
+    "loyalty-status",
+    "ticket-create",
+    "journey-view",
+    "personalize",
+    "segment-analyze"
+  ],
+  "skills": [
+    "customer-profiling",
+    "product-recommendations",
+    "outfit-building",
+    "loyalty-management",
+    "sentiment-analysis",
+    "ticket-triage",
+    "journey-mapping",
+    "churn-prediction",
+    "cross-sell-upsell"
+  ]
+}

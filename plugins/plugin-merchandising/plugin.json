@@ -1,0 +1,23 @@
+{
+  "name": "plugin-merchandising",
+  "version": "0.1.0",
+  "description": "Merchandising and inventory management plugin. Handles inventory checks, demand forecasting, reorder suggestions, catalog enrichment, assortment planning, and stockout risk analysis.",
+  "commands": [
+    "inventory-check",
+    "demand-forecast",
+    "reorder-suggest",
+    "catalog-enrich",
+    "assortment-plan",
+    "stockout-risk"
+  ],
+  "skills": [
+    "inventory-analysis",
+    "demand-forecasting",
+    "assortment-optimization",
+    "catalog-enrichment",
+    "reorder-logic",
+    "seasonal-planning",
+    "abc-analysis",
+    "planogram-guidance"
+  ]
+}

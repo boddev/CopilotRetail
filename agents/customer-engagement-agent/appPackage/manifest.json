@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "CopilotRetail",
+    "websiteUrl": "https://copilotretail.example.com",
+    "privacyUrl": "https://copilotretail.example.com/privacy",
+    "termsOfUseUrl": "https://copilotretail.example.com/terms"
+  },
+  "name": {
+    "short": "Customer Engagement",
+    "full": "CopilotRetail Customer Engagement Agent"
+  },
+  "description": {
+    "short": "AI assistant for customer engagement and loyalty",
+    "full": "Custom engine agent for customer engagement. Provides product recommendations, churn prediction, loyalty management, customer journey analysis, and personalisation."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#4F52B2",
+  "bots": [
+    {
+      "botId": "${{BOT_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            { "title": "customer-lookup", "description": "Look up a customer by name, email, or loyalty card" },
+            { "title": "recommend", "description": "Get product recommendations for a customer" },
+            { "title": "loyalty-status", "description": "Check loyalty tier and points balance" },
+            { "title": "ticket-create", "description": "Create a customer service ticket" },
+            { "title": "journey-view", "description": "View customer journey timeline" },
+            { "title": "personalize", "description": "Generate personalised content" },
+            { "title": "segment-analyze", "description": "Analyse a customer segment" }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": ["${{BOT_DOMAIN}}"]
+}

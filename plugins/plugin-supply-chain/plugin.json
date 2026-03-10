@@ -1,0 +1,20 @@
+{
+  "name": "plugin-supply-chain",
+  "version": "0.1.0",
+  "description": "Supply chain and logistics plugin. Handles order tracking, vendor scorecards, fulfillment status, supply risk assessment, and inventory rebalancing.",
+  "commands": [
+    "track-order",
+    "vendor-scorecard",
+    "fulfillment-status",
+    "supply-risk",
+    "rebalance-suggest"
+  ],
+  "skills": [
+    "order-tracking",
+    "vendor-evaluation",
+    "fulfillment-optimization",
+    "supply-risk-assessment",
+    "logistics-planning",
+    "lead-time-analysis"
+  ]
+}

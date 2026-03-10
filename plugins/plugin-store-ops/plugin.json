@@ -1,0 +1,22 @@
+{
+  "name": "plugin-store-ops",
+  "version": "0.1.0",
+  "description": "Store operations plugin. Handles policy lookups, compliance checks, daily operations, loss prevention alerts, store KPIs, and task assignments.",
+  "commands": [
+    "policy-lookup",
+    "compliance-check",
+    "daily-ops",
+    "loss-alert",
+    "store-kpi",
+    "task-assign"
+  ],
+  "skills": [
+    "policy-retrieval",
+    "compliance-audit",
+    "loss-prevention",
+    "store-performance",
+    "daily-operations",
+    "task-management",
+    "incident-reporting"
+  ]
+}

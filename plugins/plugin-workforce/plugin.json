@@ -1,0 +1,20 @@
+{
+  "name": "plugin-workforce",
+  "version": "0.1.0",
+  "description": "Workforce management plugin. Handles schedule viewing, labor forecasting, skills matching, shift coverage, and training recommendations.",
+  "commands": [
+    "schedule-view",
+    "labor-forecast",
+    "skills-match",
+    "shift-coverage",
+    "training-suggest"
+  ],
+  "skills": [
+    "schedule-optimization",
+    "labor-forecasting",
+    "skills-gap-analysis",
+    "shift-planning",
+    "training-paths",
+    "overtime-management"
+  ]
+}

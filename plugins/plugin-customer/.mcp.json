@@ -1,0 +1,8 @@
+{
+  "servers": [
+    { "name": "mcp-crm-loyalty", "url": "http://localhost:3003" },
+    { "name": "mcp-product-catalog", "url": "http://localhost:3002" },
+    { "name": "mcp-commerce", "url": "http://localhost:3008" },
+    { "name": "mcp-external-data", "url": "http://localhost:3009" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "servers": [
+    { "name": "mcp-erp-pos", "url": "http://localhost:3001" },
+    { "name": "mcp-product-catalog", "url": "http://localhost:3002" },
+    { "name": "mcp-wms-oms", "url": "http://localhost:3004" }
+  ]
+}

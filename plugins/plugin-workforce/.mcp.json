@@ -1,0 +1,6 @@
+{
+  "servers": [
+    { "name": "mcp-workforce", "url": "http://localhost:3006" },
+    { "name": "mcp-m365-graph", "url": "http://localhost:3007" }
+  ]
+}

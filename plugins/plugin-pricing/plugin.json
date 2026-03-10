@@ -1,0 +1,22 @@
+{
+  "name": "plugin-pricing",
+  "version": "0.1.0",
+  "description": "Pricing and promotions plugin. Handles price checks, competitor analysis, margin reporting, promotional impact analysis, sales dashboards, and pricing recommendations.",
+  "commands": [
+    "price-check",
+    "competitor-analysis",
+    "margin-report",
+    "promo-impact",
+    "sales-dashboard",
+    "price-recommend"
+  ],
+  "skills": [
+    "price-elasticity",
+    "competitor-monitoring",
+    "margin-optimization",
+    "promotional-analysis",
+    "sales-trends",
+    "dynamic-pricing",
+    "markdown-optimization"
+  ]
+}
