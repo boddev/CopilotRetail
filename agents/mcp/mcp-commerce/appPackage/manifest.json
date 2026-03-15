@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "E-Commerce Platform Connector",
+    "full": "E-Commerce Platform Data Connector"
+  },
+  "description": {
+    "short": "Online orders, cart abandonment, conversion rates, digital shelf, and promotional performance.",
+    "full": "Provides access to e-commerce platform data including online order management, cart abandonment analytics, conversion rate optimization metrics, digital shelf performance tracking, and promotional campaign effectiveness analysis."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

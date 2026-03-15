@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "External Data Connector",
+    "full": "External Data Sources Connector"
+  },
+  "description": {
+    "short": "Trade area demographics, foot traffic, economic indicators, social sentiment, and competitive intelligence.",
+    "full": "Provides access to external third-party data sources including trade area demographic profiles, foot traffic analytics, economic indicators, social media sentiment analysis, and competitive landscape intelligence for retail planning and analytics."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

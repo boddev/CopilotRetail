@@ -1,47 +1,26 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
-  "manifestVersion": "1.19",
-  "version": "0.1.0",
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
   "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
   "developer": {
-    "name": "CopilotRetail",
-    "websiteUrl": "https://copilotretail.example.com",
-    "privacyUrl": "https://copilotretail.example.com/privacy",
-    "termsOfUseUrl": "https://copilotretail.example.com/terms"
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
   },
   "name": {
-    "short": "Pricing & Analytics",
+    "short": "Pricing & Analytics-${{APP_NAME_SUFFIX}}",
     "full": "CopilotRetail Pricing & Analytics Agent"
   },
   "description": {
-    "short": "AI assistant for pricing strategy and sales analytics",
-    "full": "Custom engine agent for pricing and analytics. Provides dynamic pricing recommendations, competitor analysis, margin reporting, promotion impact analysis, and sales dashboards."
+    "short": "Specialist agent for pricing strategy and promotional analytics.",
+    "full": "Helps pricing analysts with price elasticity analysis, competitor price monitoring, margin optimization, dynamic pricing recommendations, markdown optimization, promotional impact analysis, and sales trend analysis. Uses ERP/POS, market intelligence, and commerce data via MCP connector agents."
   },
-  "icons": {
-    "outline": "outline.png",
-    "color": "color.png"
-  },
-  "accentColor": "#4F52B2",
-  "bots": [
-    {
-      "botId": "${{BOT_ID}}",
-      "scopes": ["personal", "team", "groupChat"],
-      "supportsFiles": false,
-      "isNotificationOnly": false,
-      "commandLists": [
-        {
-          "scopes": ["personal", "team", "groupChat"],
-          "commands": [
-            { "title": "price-check", "description": "Check current price and margin for a product" },
-            { "title": "competitor-analysis", "description": "View competitor pricing" },
-            { "title": "margin-report", "description": "Generate margin report" },
-            { "title": "promo-impact", "description": "Analyse promotion impact" },
-            { "title": "sales-dashboard", "description": "View sales dashboard with KPIs" },
-            { "title": "price-recommend", "description": "Get AI-driven price recommendation" }
-          ]
-        }
-      ]
-    }
-  ],
-  "validDomains": ["${{BOT_DOMAIN}}"]
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
 }

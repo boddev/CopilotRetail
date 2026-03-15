@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+  "version": "v1.6",
+  "name": "Compliance Guardrail Agent-${{APP_NAME_SUFFIX}}",
+  "description": "Cross-cutting retail compliance and policy guardrail. Reviews outputs from other agents for regulatory compliance including FTC, OSHA, ADA, PCI-DSS, food safety, pricing law, labor law, and data privacy.",
+  "instructions": "$[file('instructions.txt')]",
+  "capabilities": [
+    {
+      "name": "WebSearch",
+      "sites": [
+        { "url": "https://www.fda.gov" },
+        { "url": "https://www.ftc.gov" },
+        { "url": "https://www.osha.gov" }
+      ]
+    },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "GraphConnectors" }
+  ]
+}

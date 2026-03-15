@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "CopilotRetail-${{APP_NAME_SUFFIX}}",
+    "full": "CopilotRetail Primary Retail Agent"
+  },
+  "description": {
+    "short": "Primary retail orchestrator routing to specialist agents.",
+    "full": "Primary retail AI assistant that routes requests to specialist agents for merchandising, store operations, customer engagement, supply chain, pricing analytics, and workforce management. Coordinates cross-domain responses and adapts to user roles across the retail organisation."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

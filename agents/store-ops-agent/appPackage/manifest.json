@@ -1,34 +1,26 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
-  "manifestVersion": "1.19",
-  "version": "0.1.0",
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
   "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
   "developer": {
-    "name": "CopilotRetail",
-    "websiteUrl": "https://copilotretail.example.com",
-    "privacyUrl": "https://copilotretail.example.com/privacy",
-    "termsOfUseUrl": "https://copilotretail.example.com/terms"
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
   },
   "name": {
-    "short": "Store Ops Agent",
+    "short": "Store Ops Agent-${{APP_NAME_SUFFIX}}",
     "full": "CopilotRetail Store Operations Agent"
   },
   "description": {
-    "short": "AI assistant for daily store operations and compliance",
-    "full": "Declarative copilot agent for store operations. Supports daily task management, compliance tracking, cash management, store KPIs, and incident logging."
+    "short": "Specialist agent for daily store operations and compliance management.",
+    "full": "Helps store managers with daily operations (opening/closing checklists), compliance audits, cash management, store KPIs, incident management, task delegation, and loss prevention alerts. Uses D365 Commerce and workforce data via MCP connector agents."
   },
-  "icons": {
-    "outline": "outline.png",
-    "color": "color.png"
-  },
-  "accentColor": "#4F52B2",
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
   "copilotAgents": {
-    "declarativeAgents": [
-      {
-        "id": "storeOpsAgent",
-        "file": "../declarativeAgent.json"
-      }
-    ]
-  },
-  "validDomains": []
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
 }

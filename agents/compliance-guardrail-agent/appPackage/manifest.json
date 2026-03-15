@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "Compliance Guardrail-${{APP_NAME_SUFFIX}}",
+    "full": "CopilotRetail Compliance Guardrail Agent"
+  },
+  "description": {
+    "short": "Cross-cutting retail compliance and policy guardrail agent.",
+    "full": "Reviews retail operations and outputs for regulatory compliance including FTC, OSHA, ADA, PCI-DSS, food safety, pricing law, labor law, and data privacy (CCPA/GDPR). Flags potential compliance issues with severity classifications and corrective action recommendations."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

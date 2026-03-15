@@ -1,34 +1,26 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
-  "manifestVersion": "1.19",
-  "version": "0.1.0",
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
   "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
   "developer": {
-    "name": "CopilotRetail",
-    "websiteUrl": "https://copilotretail.example.com",
-    "privacyUrl": "https://copilotretail.example.com/privacy",
-    "termsOfUseUrl": "https://copilotretail.example.com/terms"
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
   },
   "name": {
-    "short": "Workforce Agent",
+    "short": "Workforce Agent-${{APP_NAME_SUFFIX}}",
     "full": "CopilotRetail Workforce Agent"
   },
   "description": {
-    "short": "AI assistant for workforce scheduling and labour management",
-    "full": "Declarative copilot agent for workforce management. Supports shift scheduling, labour cost tracking, staffing optimisation, training management, and performance tracking."
+    "short": "Specialist agent for workforce scheduling and labor optimization.",
+    "full": "Helps store managers and HR with shift scheduling, labor cost management as % of sales, staffing optimization, employee skills tracking, time & attendance monitoring, performance metrics, and training path suggestions. Uses workforce and ERP data via MCP connector agents."
   },
-  "icons": {
-    "outline": "outline.png",
-    "color": "color.png"
-  },
-  "accentColor": "#4F52B2",
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
   "copilotAgents": {
-    "declarativeAgents": [
-      {
-        "id": "workforceAgent",
-        "file": "../declarativeAgent.json"
-      }
-    ]
-  },
-  "validDomains": []
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
 }

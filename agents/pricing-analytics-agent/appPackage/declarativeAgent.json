@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+  "version": "v1.6",
+  "name": "Pricing & Analytics Agent-${{APP_NAME_SUFFIX}}",
+  "description": "Specialist agent for pricing strategy, competitor analysis, margin optimization, and promotional analytics.",
+  "instructions": "$[file('instructions.txt')]",
+  "capabilities": [
+    { "name": "WebSearch" },
+    { "name": "CodeInterpreter" },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "GraphConnectors" }
+  ],
+  "worker_agents": [
+    { "id": "${{MCP_ERP_POS_TITLE_ID}}" },
+    { "id": "${{MCP_MARKET_INTEL_TITLE_ID}}" },
+    { "id": "${{MCP_COMMERCE_TITLE_ID}}" }
+  ]
+}

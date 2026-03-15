@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "D365 Product Catalog Connector",
+    "full": "D365 Commerce Product Catalog Connector"
+  },
+  "description": {
+    "short": "Product search, details, attributes, categories, and similarity from D365 Commerce catalog.",
+    "full": "Provides access to the Dynamics 365 Commerce product catalog including full-text search, detailed product information, attributes and metadata, similar product recommendations, and category hierarchy navigation."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

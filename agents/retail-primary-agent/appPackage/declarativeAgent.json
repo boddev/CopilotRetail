@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+  "version": "v1.6",
+  "name": "CopilotRetail-${{APP_NAME_SUFFIX}}",
+  "description": "Primary retail orchestrator that routes requests to specialist agents for merchandising, store operations, customer engagement, supply chain, pricing, and workforce management.",
+  "instructions": "$[file('instructions.txt')]",
+  "capabilities": [
+    {
+      "name": "WebSearch",
+      "sites": [
+        { "url": "https://nrf.com" },
+        { "url": "https://retaildive.com" },
+        { "url": "https://chainstoreage.com" },
+        { "url": "https://retailwire.com" }
+      ]
+    },
+    { "name": "CodeInterpreter" },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "GraphConnectors" },
+    { "name": "GraphicArt" },
+    { "name": "People" },
+    { "name": "Email" }
+  ],
+  "worker_agents": [
+    { "id": "${{COMPLIANCE_GUARDRAIL_AGENT_TITLE_ID}}" },
+    { "id": "${{MERCHANDISING_AGENT_TITLE_ID}}" },
+    { "id": "${{STORE_OPS_AGENT_TITLE_ID}}" },
+    { "id": "${{CUSTOMER_ENGAGEMENT_AGENT_TITLE_ID}}" },
+    { "id": "${{SUPPLY_CHAIN_AGENT_TITLE_ID}}" },
+    { "id": "${{PRICING_ANALYTICS_AGENT_TITLE_ID}}" },
+    { "id": "${{WORKFORCE_AGENT_TITLE_ID}}" }
+  ],
+  "conversation_starters": [
+    { "text": "Check inventory levels for top-selling items across all stores" },
+    { "text": "Show me today's store KPIs and any compliance issues" },
+    { "text": "Analyze pricing gaps vs competitors for our electronics category" },
+    { "text": "What's the staffing plan for this weekend's promotional event?" },
+    { "text": "Pull up customer loyalty metrics and churn risk analysis" },
+    { "text": "Review supply chain status and flag any stockout risks" }
+  ]
+}

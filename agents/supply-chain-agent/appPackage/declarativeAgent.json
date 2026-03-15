@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+  "version": "v1.6",
+  "name": "Supply Chain Agent-${{APP_NAME_SUFFIX}}",
+  "description": "Specialist agent for supply chain management including inventory tracking, fulfillment, vendor management, and demand forecasting.",
+  "instructions": "$[file('instructions.txt')]",
+  "capabilities": [
+    { "name": "WebSearch" },
+    { "name": "CodeInterpreter" },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "GraphConnectors" }
+  ],
+  "worker_agents": [
+    { "id": "${{MCP_WMS_OMS_TITLE_ID}}" },
+    { "id": "${{MCP_ERP_POS_TITLE_ID}}" },
+    { "id": "${{MCP_EXTERNAL_DATA_TITLE_ID}}" }
+  ]
+}

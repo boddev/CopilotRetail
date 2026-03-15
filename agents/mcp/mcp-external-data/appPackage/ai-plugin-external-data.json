@@ -1,0 +1,206 @@
+{
+  "$schema": "https://aka.ms/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "External Data",
+  "namespace": "ExternalData",
+  "description_for_human": "Trade area demographics, foot traffic, economic indicators, social sentiment, and competitive intelligence from third-party APIs.",
+  "description_for_model": "Provides access to external third-party data sources for retail analytics. Use this plugin to retrieve trade area demographic profiles, analyze foot traffic patterns, get economic indicators for demand planning, monitor social media sentiment for brand health, and assess competitive landscape dynamics. Essential for site selection, market planning, demand forecasting, brand monitoring, and competitive strategy.",
+  "functions": [
+    {
+      "name": "get_trade_area_demographics",
+      "description": "Retrieve demographic profile data for a store's trade area including population, income, and age distribution.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "description": "Store identifier to define the trade area center"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location as address, zip code, or lat/long (alternative to store_id)"
+          },
+          "radius_miles": {
+            "type": "number",
+            "description": "Trade area radius in miles (default: 5)"
+          },
+          "drive_time_minutes": {
+            "type": "integer",
+            "description": "Alternative to radius: drive-time trade area in minutes (e.g., 10, 15, 20)"
+          },
+          "include_growth_trends": {
+            "type": "boolean",
+            "description": "Whether to include 5-year population and income growth projections (default: true)"
+          },
+          "include_daytime_population": {
+            "type": "boolean",
+            "description": "Whether to include daytime vs. residential population estimates (default: false)"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_foot_traffic",
+      "description": "Get foot traffic analytics for a store or location with visit counts, peak hours, and cross-shopping.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "description": "Store identifier to analyze foot traffic"
+          },
+          "competitor_location": {
+            "type": "string",
+            "description": "Competitor store name and address for competitive traffic analysis"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "include_peak_hours": {
+            "type": "boolean",
+            "description": "Whether to include hourly traffic distribution (default: true)"
+          },
+          "include_dwell_time": {
+            "type": "boolean",
+            "description": "Whether to include average dwell time metrics (default: true)"
+          },
+          "include_cross_shopping": {
+            "type": "boolean",
+            "description": "Whether to include cross-shopping patterns with nearby retailers (default: false)"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_economic_indicators",
+      "description": "Retrieve economic indicator data for a market or region relevant to retail demand.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "description": "Geographic region: MSA name, state, 'National', or zip code"
+          },
+          "indicators": {
+            "type": "string",
+            "description": "Comma-separated indicators: 'cpi,unemployment,consumer_confidence,retail_sales_index,housing_starts,gas_prices'"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date for time series (ISO 8601)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date for time series (ISO 8601)"
+          },
+          "frequency": {
+            "type": "string",
+            "description": "Data frequency: 'monthly', 'quarterly', 'annual'"
+          }
+        },
+        "required": ["region", "indicators"]
+      }
+    },
+    {
+      "name": "get_social_sentiment",
+      "description": "Get social media sentiment analysis for a brand, product, or topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Brand name, product name, or topic to analyze sentiment for"
+          },
+          "platform": {
+            "type": "string",
+            "description": "Social platform filter: 'twitter', 'instagram', 'reddit', 'tiktok', 'all'"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "include_trending_topics": {
+            "type": "boolean",
+            "description": "Whether to include trending related topics (default: true)"
+          },
+          "include_influencer_mentions": {
+            "type": "boolean",
+            "description": "Whether to include influencer and high-reach mentions (default: false)"
+          },
+          "sentiment_granularity": {
+            "type": "string",
+            "description": "Granularity: 'daily', 'weekly', 'overall'"
+          }
+        },
+        "required": ["query", "start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_competitive_landscape",
+      "description": "Retrieve competitive intelligence including competitor locations, market share, and format analysis.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "description": "Store identifier to analyze competitive landscape around"
+          },
+          "market": {
+            "type": "string",
+            "description": "Market name (MSA, DMA, or city) to analyze competitive landscape"
+          },
+          "competitor_names": {
+            "type": "string",
+            "description": "Comma-separated competitor names to focus on, or 'all'"
+          },
+          "radius_miles": {
+            "type": "number",
+            "description": "Radius for competitor location search in miles (default: 10)"
+          },
+          "include_openings_closings": {
+            "type": "boolean",
+            "description": "Whether to include recent store openings and closings (default: true)"
+          },
+          "include_market_share": {
+            "type": "boolean",
+            "description": "Whether to include estimated market share data (default: true)"
+          },
+          "include_format_analysis": {
+            "type": "boolean",
+            "description": "Whether to include store format and positioning analysis (default: false)"
+          }
+        },
+        "required": []
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "spec": {
+        "url": "{{MCP_EXTERNAL_DATA_URL}}"
+      },
+      "auth": {
+        "type": "ApiKeyPluginVault"
+      },
+      "run_for_functions": [
+        "get_trade_area_demographics",
+        "get_foot_traffic",
+        "get_economic_indicators",
+        "get_social_sentiment",
+        "get_competitive_landscape"
+      ]
+    }
+  ]
+}

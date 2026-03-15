@@ -1,0 +1,170 @@
+{
+  "providers": [
+    {
+      "id": "d365-erp-pos",
+      "name": "Dynamics 365 Commerce (ERP & POS)",
+      "category": "Commerce & Transactions",
+      "description": "Sales transactions, POS data, financial summaries, and store performance from D365 Commerce",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/erp-pos",
+      "pluginFiles": [
+        "agents/mcp/mcp-erp-pos/appPackage/ai-plugin-erp-pos.json"
+      ],
+      "oauth": {
+        "envPrefix": "D365_COMMERCE_OAUTH",
+        "authorizationUrl": "{{D365_COMMERCE_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{D365_COMMERCE_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{D365_COMMERCE_OAUTH_REFRESH_URL}}",
+        "scope": "{{D365_COMMERCE_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "d365-product-catalog",
+      "name": "Dynamics 365 Product Catalog",
+      "category": "Commerce & Transactions",
+      "description": "Product search, details, attributes, categories, and recommendations from D365 Commerce catalog",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/product-catalog",
+      "pluginFiles": [
+        "agents/mcp/mcp-product-catalog/appPackage/ai-plugin-product-catalog.json"
+      ],
+      "oauth": {
+        "envPrefix": "D365_CATALOG_OAUTH",
+        "authorizationUrl": "{{D365_CATALOG_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{D365_CATALOG_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{D365_CATALOG_OAUTH_REFRESH_URL}}",
+        "scope": "{{D365_CATALOG_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "d365-crm-loyalty",
+      "name": "Dynamics 365 Customer Insights (CRM & Loyalty)",
+      "category": "Customer & Loyalty",
+      "description": "Customer profiles, loyalty programs, purchase history, segmentation, and campaigns from D365 Customer Insights",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/crm-loyalty",
+      "pluginFiles": [
+        "agents/mcp/mcp-crm-loyalty/appPackage/ai-plugin-crm-loyalty.json"
+      ],
+      "oauth": {
+        "envPrefix": "D365_CRM_OAUTH",
+        "authorizationUrl": "{{D365_CRM_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{D365_CRM_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{D365_CRM_OAUTH_REFRESH_URL}}",
+        "scope": "{{D365_CRM_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "d365-wms-oms",
+      "name": "Dynamics 365 Warehouse & Order Management",
+      "category": "Supply Chain & Fulfillment",
+      "description": "Inventory levels, order tracking, fulfillment status, shipment tracking, and backorders from D365 Commerce WMS/OMS",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/wms-oms",
+      "pluginFiles": [
+        "agents/mcp/mcp-wms-oms/appPackage/ai-plugin-wms-oms.json"
+      ],
+      "oauth": {
+        "envPrefix": "D365_WMS_OAUTH",
+        "authorizationUrl": "{{D365_WMS_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{D365_WMS_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{D365_WMS_OAUTH_REFRESH_URL}}",
+        "scope": "{{D365_WMS_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "market-intel",
+      "name": "Market Intelligence",
+      "category": "Market & Analytics",
+      "description": "Competitor pricing, market trends, weather forecasts, local events, and industry benchmarks from external sources",
+      "authType": "ApiKey",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/market-intel",
+      "pluginFiles": [
+        "agents/mcp/mcp-market-intel/appPackage/ai-plugin-market-intel.json"
+      ]
+    },
+    {
+      "id": "d365-workforce",
+      "name": "Dynamics 365 Human Resources (Workforce)",
+      "category": "Workforce & HR",
+      "description": "Employee schedules, labor hours, skills, shift coverage, and labor cost forecasts from D365 Human Resources",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/workforce",
+      "pluginFiles": [
+        "agents/mcp/mcp-workforce-data/appPackage/ai-plugin-workforce-data.json"
+      ],
+      "oauth": {
+        "envPrefix": "D365_HR_OAUTH",
+        "authorizationUrl": "{{D365_HR_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{D365_HR_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{D365_HR_OAUTH_REFRESH_URL}}",
+        "scope": "{{D365_HR_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "commerce-platform",
+      "name": "E-Commerce Platform",
+      "category": "Commerce & Transactions",
+      "description": "Online orders, cart abandonment, conversion rates, digital shelf analytics, and promotional performance",
+      "authType": "OAuthPluginVault",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/commerce",
+      "pluginFiles": [
+        "agents/mcp/mcp-commerce/appPackage/ai-plugin-commerce.json"
+      ],
+      "oauth": {
+        "envPrefix": "ECOMMERCE_OAUTH",
+        "authorizationUrl": "{{ECOMMERCE_OAUTH_AUTH_URL}}",
+        "tokenUrl": "{{ECOMMERCE_OAUTH_TOKEN_URL}}",
+        "refreshUrl": "{{ECOMMERCE_OAUTH_REFRESH_URL}}",
+        "scope": "{{ECOMMERCE_OAUTH_SCOPE}}"
+      }
+    },
+    {
+      "id": "external-data",
+      "name": "External Data Sources",
+      "category": "Market & Analytics",
+      "description": "Trade area demographics, foot traffic, economic indicators, social sentiment, and competitive intelligence from third-party APIs",
+      "authType": "ApiKey",
+      "publicUrl": null,
+      "officialMcp": false,
+      "officialMcpRepo": null,
+      "urlPattern": "/mcp/external-data",
+      "pluginFiles": [
+        "agents/mcp/mcp-external-data/appPackage/ai-plugin-external-data.json"
+      ]
+    },
+    {
+      "id": "sharepoint-onedrive",
+      "name": "SharePoint & OneDrive",
+      "category": "Document Platforms",
+      "description": "Built-in M365 document access via Microsoft Graph (no MCP server required)",
+      "authType": "None",
+      "publicUrl": "builtin",
+      "officialMcp": false,
+      "builtIn": true,
+      "urlPattern": null,
+      "pluginFiles": []
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "tiers": {
+    "0": { "name": "MCP Data Connector Agents", "parallel": true },
+    "1": { "name": "Utility Agents", "parallel": true },
+    "2": { "name": "Skill Agents", "parallel": true },
+    "3": { "name": "Orchestrator Agents", "parallel": false }
+  },
+  "agents": [
+    {
+      "id": "mcp-erp-pos",
+      "name": "D365 Commerce ERP & POS Connector",
+      "path": "agents/mcp/mcp-erp-pos",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_ERP_POS_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-product-catalog",
+      "name": "D365 Product Catalog Connector",
+      "path": "agents/mcp/mcp-product-catalog",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_PRODUCT_CATALOG_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-crm-loyalty",
+      "name": "D365 CRM & Loyalty Connector",
+      "path": "agents/mcp/mcp-crm-loyalty",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_CRM_LOYALTY_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-wms-oms",
+      "name": "D365 WMS & Order Management Connector",
+      "path": "agents/mcp/mcp-wms-oms",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_WMS_OMS_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-market-intel",
+      "name": "Market Intelligence Connector",
+      "path": "agents/mcp/mcp-market-intel",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_MARKET_INTEL_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-workforce-data",
+      "name": "D365 HR & Workforce Connector",
+      "path": "agents/mcp/mcp-workforce-data",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_WORKFORCE_DATA_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-commerce",
+      "name": "E-Commerce Platform Connector",
+      "path": "agents/mcp/mcp-commerce",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_COMMERCE_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "mcp-external-data",
+      "name": "External Data Sources Connector",
+      "path": "agents/mcp/mcp-external-data",
+      "tier": 0,
+      "type": "mcp-connector",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "MCP_EXTERNAL_DATA_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "compliance-guardrail-agent",
+      "name": "Retail Compliance Guardrail Agent",
+      "path": "agents/compliance-guardrail-agent",
+      "tier": 1,
+      "type": "utility",
+      "workerAgentDeps": [],
+      "titleIdPlaceholder": "COMPLIANCE_GUARDRAIL_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "merchandising-agent",
+      "name": "Merchandising Agent",
+      "path": "agents/merchandising-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_ERP_POS_TITLE_ID",
+        "MCP_PRODUCT_CATALOG_TITLE_ID",
+        "MCP_WMS_OMS_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "MERCHANDISING_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "store-ops-agent",
+      "name": "Store Operations Agent",
+      "path": "agents/store-ops-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_ERP_POS_TITLE_ID",
+        "MCP_WORKFORCE_DATA_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "STORE_OPS_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "customer-engagement-agent",
+      "name": "Customer Engagement Agent",
+      "path": "agents/customer-engagement-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_CRM_LOYALTY_TITLE_ID",
+        "MCP_PRODUCT_CATALOG_TITLE_ID",
+        "MCP_COMMERCE_TITLE_ID",
+        "MCP_EXTERNAL_DATA_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "CUSTOMER_ENGAGEMENT_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "supply-chain-agent",
+      "name": "Supply Chain Agent",
+      "path": "agents/supply-chain-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_WMS_OMS_TITLE_ID",
+        "MCP_ERP_POS_TITLE_ID",
+        "MCP_EXTERNAL_DATA_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "SUPPLY_CHAIN_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "pricing-analytics-agent",
+      "name": "Pricing & Analytics Agent",
+      "path": "agents/pricing-analytics-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_ERP_POS_TITLE_ID",
+        "MCP_MARKET_INTEL_TITLE_ID",
+        "MCP_COMMERCE_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "PRICING_ANALYTICS_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "workforce-agent",
+      "name": "Workforce Management Agent",
+      "path": "agents/workforce-agent",
+      "tier": 2,
+      "type": "skill",
+      "workerAgentDeps": [
+        "MCP_WORKFORCE_DATA_TITLE_ID",
+        "MCP_ERP_POS_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "WORKFORCE_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    },
+    {
+      "id": "retail-primary-agent",
+      "name": "Retail Primary Agent",
+      "path": "agents/retail-primary-agent",
+      "tier": 3,
+      "type": "orchestrator",
+      "workerAgentDeps": [
+        "COMPLIANCE_GUARDRAIL_AGENT_TITLE_ID",
+        "MERCHANDISING_AGENT_TITLE_ID",
+        "STORE_OPS_AGENT_TITLE_ID",
+        "CUSTOMER_ENGAGEMENT_AGENT_TITLE_ID",
+        "SUPPLY_CHAIN_AGENT_TITLE_ID",
+        "PRICING_ANALYTICS_AGENT_TITLE_ID",
+        "WORKFORCE_AGENT_TITLE_ID"
+      ],
+      "titleIdPlaceholder": "RETAIL_PRIMARY_AGENT_TITLE_ID",
+      "envFile": "env/.env.prod"
+    }
+  ]
+}

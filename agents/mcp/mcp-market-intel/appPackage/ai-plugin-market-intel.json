@@ -1,0 +1,174 @@
+{
+  "$schema": "https://aka.ms/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Market Intelligence",
+  "namespace": "MarketIntel",
+  "description_for_human": "Competitor pricing, market trends, weather forecasts, local events, and industry benchmarks from external sources.",
+  "description_for_model": "Provides access to external market intelligence data for retail decision-making. Use this plugin to monitor competitor pricing, analyze market and consumer trends, retrieve weather forecasts for demand planning, check local events that impact store traffic, and compare performance against industry benchmarks. Essential for pricing strategy, category management, demand planning, and competitive positioning.",
+  "functions": [
+    {
+      "name": "get_competitor_prices",
+      "description": "Retrieve competitor pricing data for specific products or categories with price index calculations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Product SKU, UPC, or product name to compare pricing"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category to compare pricing across (e.g., 'Laundry Detergent', 'Men's Sneakers')"
+          },
+          "competitors": {
+            "type": "string",
+            "description": "Comma-separated competitor names to filter (e.g., 'Target,Walmart,Amazon') or 'all'"
+          },
+          "market": {
+            "type": "string",
+            "description": "Geographic market or DMA (e.g., 'Chicago', 'National', 'Online')"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Channel filter: 'in-store', 'online', 'both'"
+          }
+        },
+        "required": ["category"]
+      }
+    },
+    {
+      "name": "get_market_trends",
+      "description": "Get market and consumer trend data for a category, region, or channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Product or retail category to analyze trends for"
+          },
+          "region": {
+            "type": "string",
+            "description": "Geographic region (e.g., 'US', 'Northeast', 'California')"
+          },
+          "trend_type": {
+            "type": "string",
+            "description": "Trend type: 'consumer_sentiment', 'category_growth', 'seasonal', 'emerging', 'all'"
+          },
+          "time_horizon": {
+            "type": "string",
+            "description": "Time horizon: '30d', '90d', '6m', '1y'"
+          },
+          "include_forecast": {
+            "type": "boolean",
+            "description": "Whether to include forward-looking trend forecasts (default: true)"
+          }
+        },
+        "required": ["category"]
+      }
+    },
+    {
+      "name": "get_weather_forecast",
+      "description": "Retrieve weather forecast data for a location with historical demand correlation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Location as store ID, zip code, city name, or lat/long coordinates"
+          },
+          "forecast_days": {
+            "type": "integer",
+            "description": "Number of days to forecast (1-14, default: 7)"
+          },
+          "include_demand_correlation": {
+            "type": "boolean",
+            "description": "Whether to include historical demand correlation with weather patterns (default: true)"
+          },
+          "include_alerts": {
+            "type": "boolean",
+            "description": "Whether to include severe weather alerts (default: true)"
+          }
+        },
+        "required": ["location"]
+      }
+    },
+    {
+      "name": "get_local_events",
+      "description": "Get upcoming local events near a store or trade area that may impact traffic and demand.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "description": "Store identifier to find nearby events"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location as zip code, city, or lat/long (alternative to store_id)"
+          },
+          "radius_miles": {
+            "type": "number",
+            "description": "Search radius in miles (default: 10)"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date for event search (ISO 8601)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date for event search (ISO 8601)"
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Event type filter: 'sports', 'concerts', 'festivals', 'conferences', 'holidays', 'all'"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_industry_benchmarks",
+      "description": "Retrieve industry benchmark data for retail KPIs to compare against store or company metrics.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "KPI metric to benchmark: 'conversion_rate', 'avg_basket', 'sales_sqft', 'shrink_rate', 'labor_productivity', 'inventory_turns'"
+          },
+          "retail_segment": {
+            "type": "string",
+            "description": "Retail segment: 'department_store', 'grocery', 'specialty', 'discount', 'ecommerce', 'general_merchandise'"
+          },
+          "comparison_level": {
+            "type": "string",
+            "description": "Benchmark comparison: 'median', 'top_quartile', 'bottom_quartile', 'all'"
+          },
+          "region": {
+            "type": "string",
+            "description": "Geographic region for benchmark comparison"
+          }
+        },
+        "required": ["metric", "retail_segment"]
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "spec": {
+        "url": "{{MCP_MARKET_INTEL_URL}}"
+      },
+      "auth": {
+        "type": "ApiKeyPluginVault"
+      },
+      "run_for_functions": [
+        "get_competitor_prices",
+        "get_market_trends",
+        "get_weather_forecast",
+        "get_local_events",
+        "get_industry_benchmarks"
+      ]
+    }
+  ]
+}

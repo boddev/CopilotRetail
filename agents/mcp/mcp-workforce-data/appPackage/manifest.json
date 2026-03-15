@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "id": "${{TEAMS_APP_ID}}",
+  "version": "1.0.0",
+  "defaultBlockUntilAdminAction": true,
+  "developer": {
+    "name": "Retail Solutions",
+    "websiteUrl": "https://example.com/copilotretail",
+    "privacyUrl": "https://example.com/copilotretail/privacy",
+    "termsOfUseUrl": "https://example.com/copilotretail/terms"
+  },
+  "name": {
+    "short": "D365 Workforce Connector",
+    "full": "D365 Human Resources Workforce Data Connector"
+  },
+  "description": {
+    "short": "Employee schedules, labor hours, skills, shift coverage, and labor cost forecasts.",
+    "full": "Provides access to workforce management data from Dynamics 365 Human Resources. Includes employee scheduling, labor hours tracking and analysis, skills and certification inventory, shift coverage analysis with gap identification, and labor cost forecasting."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#E74C3C",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "declarativeAgent", "file": "declarativeAgent.json" }]
+  }
+}

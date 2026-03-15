@@ -1,0 +1,194 @@
+{
+  "$schema": "https://aka.ms/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "E-Commerce Platform",
+  "namespace": "Commerce",
+  "description_for_human": "Online orders, cart abandonment, conversion rates, digital shelf analytics, and promotional performance.",
+  "description_for_model": "Provides access to e-commerce platform operational and analytics data. Use this plugin to retrieve online order data with fulfillment details, analyze cart abandonment funnel metrics, track conversion rates across devices and traffic sources, monitor digital shelf visibility and search rankings, and evaluate promotional campaign performance with lift analysis. Essential for e-commerce operations, digital marketing optimization, and omnichannel retail analytics.",
+  "functions": [
+    {
+      "name": "get_online_orders",
+      "description": "Retrieve online order data with channel attribution, fulfillment type, and payment details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "fulfillment_type": {
+            "type": "string",
+            "description": "Fulfillment type filter: 'ship_to_home', 'bopis', 'curbside', 'same_day', 'all'"
+          },
+          "status": {
+            "type": "string",
+            "description": "Order status filter: 'pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned', 'all'"
+          },
+          "traffic_source": {
+            "type": "string",
+            "description": "Traffic source filter: 'organic', 'paid_search', 'social', 'email', 'direct', 'affiliate', 'all'"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of orders to return (default: 50)"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_cart_abandonment",
+      "description": "Get cart abandonment analytics with funnel stage analysis and recovery campaign metrics.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "funnel_stage": {
+            "type": "string",
+            "description": "Funnel stage filter: 'product_page', 'add_to_cart', 'checkout_start', 'payment', 'all'"
+          },
+          "device_type": {
+            "type": "string",
+            "description": "Device type filter: 'desktop', 'mobile', 'tablet', 'all'"
+          },
+          "include_top_products": {
+            "type": "boolean",
+            "description": "Whether to include most-abandoned products (default: true)"
+          },
+          "include_recovery_metrics": {
+            "type": "boolean",
+            "description": "Whether to include cart recovery email/push campaign performance (default: true)"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_conversion_rates",
+      "description": "Retrieve conversion funnel metrics with breakdowns by device, traffic source, and segment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "breakdown": {
+            "type": "string",
+            "description": "Breakdown dimension: 'device', 'traffic_source', 'landing_page', 'customer_segment', 'none'"
+          },
+          "include_funnel": {
+            "type": "boolean",
+            "description": "Whether to include full funnel step-by-step conversion rates (default: true)"
+          },
+          "compare_period": {
+            "type": "string",
+            "description": "Comparison period: 'prior_period', 'prior_year', 'none'"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    },
+    {
+      "name": "get_digital_shelf",
+      "description": "Get digital shelf analytics including search ranking, visibility scores, and content quality.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Product SKU or ID to analyze digital shelf presence"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category to analyze across the digital shelf"
+          },
+          "search_term": {
+            "type": "string",
+            "description": "Search term to check product ranking for"
+          },
+          "include_competitors": {
+            "type": "boolean",
+            "description": "Whether to include competitive share of shelf data (default: true)"
+          },
+          "include_content_score": {
+            "type": "boolean",
+            "description": "Whether to include content quality scoring (images, descriptions, reviews) (default: true)"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_promotional_performance",
+      "description": "Retrieve promotional campaign performance with discount effectiveness and incremental lift analysis.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "promotion_id": {
+            "type": "string",
+            "description": "Specific promotion or campaign ID"
+          },
+          "promo_code": {
+            "type": "string",
+            "description": "Promotional code to analyze"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO 8601 format"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO 8601 format"
+          },
+          "include_lift_analysis": {
+            "type": "boolean",
+            "description": "Whether to include incremental lift vs. baseline (default: true)"
+          },
+          "include_margin_impact": {
+            "type": "boolean",
+            "description": "Whether to include margin impact and cannibalization analysis (default: true)"
+          },
+          "include_cross_category": {
+            "type": "boolean",
+            "description": "Whether to include cross-category halo or cannibalization effects (default: false)"
+          }
+        },
+        "required": ["start_date", "end_date"]
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "spec": {
+        "url": "{{MCP_COMMERCE_URL}}"
+      },
+      "auth": {
+        "type": "OAuthPluginVault"
+      },
+      "run_for_functions": [
+        "get_online_orders",
+        "get_cart_abandonment",
+        "get_conversion_rates",
+        "get_digital_shelf",
+        "get_promotional_performance"
+      ]
+    }
+  ]
+}

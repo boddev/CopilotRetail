@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+  "version": "v1.6",
+  "name": "Customer Engagement Agent-${{APP_NAME_SUFFIX}}",
+  "description": "Specialist agent for customer engagement, product recommendations, loyalty management, service, and sentiment analysis.",
+  "instructions": "$[file('instructions.txt')]",
+  "capabilities": [
+    { "name": "WebSearch" },
+    { "name": "CodeInterpreter" },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "GraphConnectors" }
+  ],
+  "worker_agents": [
+    { "id": "${{MCP_CRM_LOYALTY_TITLE_ID}}" },
+    { "id": "${{MCP_PRODUCT_CATALOG_TITLE_ID}}" },
+    { "id": "${{MCP_COMMERCE_TITLE_ID}}" },
+    { "id": "${{MCP_EXTERNAL_DATA_TITLE_ID}}" }
+  ]
+}
